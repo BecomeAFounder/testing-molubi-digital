@@ -1,0 +1,12 @@
+name = "molubi-digital-api"
+main = "worker/index.js"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+[vars]
+PAYFAST_MODE = "sandbox"          # "live" only after sandbox testing
+SITE_URL = "https://YOUR-SITE"   # e.g. https://USER.github.io/REPO or https://molubidigital.co.za
+SITE_ORIGIN = "https://YOUR-SITE-ORIGIN"   # origin only, no path, for CORS
+API_URL = "https://YOUR-WORKER"
+MAIL_FROM = "Molubi Digital <hello@molubidigital.co.za>"
+ADMIN_EMAIL = "hello@molubidigital.co.za"
+# Secrets (wrangler secret put ...): SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_KEY PAYFAST_MERCHANT_ID PAYFAST_MERCHANT_KEY PAYFAST_PASSPHRASE RESEND_API_KEY

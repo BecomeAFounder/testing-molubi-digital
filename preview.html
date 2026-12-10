@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Template preview | Molubi Digital</title>
+<link rel="icon" href="assets/logo/molubi-digital-icon-blue.svg"><link rel="stylesheet" href="css/tpl.css">
+<style>body{margin:0}.pbar{position:sticky;top:0;z-index:50;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;background:#0F172A;color:#fff;font:14px Inter,system-ui,sans-serif}.pbar a{color:#fff;text-decoration:none;font-weight:600}.pbar .go{background:#1D4ED8;padding:8px 14px;border-radius:8px}.embed .pbar{display:none}.edit *{cursor:pointer}</style></head>
+<body><div class="pbar"><a href="index.html#templates">&larr; All templates</a><span id="pn"></span><a class="go" id="cz" href="#">Customise this template</a></div><div id="site"></div>
+<script src="js/data.js"></script><script src="js/render.js"></script>
+<script>
+const q=new URLSearchParams(location.search),id=TEMPLATES.some(t=>t.id===q.get('t'))?q.get('t'):TEMPLATES[0].id,root=document.getElementById('site');
+if(q.has('embed'))document.body.classList.add('embed');if(q.has('edit'))document.body.classList.add('edit');
+let P=buildProject(id),sel='';document.getElementById('pn').textContent=TEMPLATES.find(t=>t.id===id).name+' (sample preview)';document.getElementById('cz').href='editor.html?t='+id;
+function draw(){const y=scrollY;renderSite(P,root);if(sel){const e=root.querySelector('[data-sid="'+sel.replace(/[^\w-]/g,'')+'"]');e&&e.classList.add('sel')}scrollTo(0,y)}
+addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{};if(d.type==='project'){try{P=clean(d.project)}catch(x){return}sel=str(d.sel,40);draw()}});
+root.addEventListener('click',e=>{if(!q.has('edit'))return;const s=e.target.closest('[data-sid]');e.preventDefault();if(s)parent.postMessage({type:'select',id:s.dataset.sid},'*')});
+draw();
+</script></body></html>
